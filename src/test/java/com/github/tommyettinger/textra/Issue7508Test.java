@@ -23,6 +23,8 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -119,28 +121,24 @@ public class Issue7508Test extends ApplicationAdapter {
     String text = stringBuilder.toString();
     Gdx.app.log("MEMORY", "text size: " + text.length() + " bytes"); // size is 10 MB
 
-    // TextureArrayCpuPolygonSpriteBatch is an alternative to SpriteBatch that does some things better.
-    TextureArrayCpuPolygonSpriteBatch batch = new TextureArrayCpuPolygonSpriteBatch(1000);
-    // When using a TextureArray batch, you need to call this line before using anything from KnownFonts.
-    // Usually this line goes right after creating a TextureArrayCpuPolygonSpriteBatch, at the start of create() .
-    TextureArrayShaders.initializeTextureArrayShaders();
+    SpriteBatch batch = new SpriteBatch(1000);
 
     stage = new Stage(new ScreenViewport(), batch);
 
     long memory;
     final BitmapFont[] font16 = new BitmapFont[1];
 
-    // Uses 1615733248 for both Java and Native heap
-    // ThreadMXBean reports 284068616 bytes used.
-//    memory = measure(() -> {
-//              FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans-standard.ttf"));
-//              FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-//              parameter.size = 16;
-//              font16[0] = generator.generateFont(parameter);
-//              generator.dispose();
-//    });
-    // Uses 1623910080 for both Java and Native heap
-    // ThreadMXBean reports 284068160 bytes used.
+    // Uses 17459280 for both Java and Native heap
+    // ThreadMXBean reports 1520104 bytes used.
+    memory = measure(() -> {
+              FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans-standard.ttf"));
+              FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+              parameter.size = 16;
+              font16[0] = generator.generateFont(parameter);
+              generator.dispose();
+    });
+    // Uses 17364000 for both Java and Native heap
+    // ThreadMXBean reports 809824 bytes used.
 //    memory = measure(() -> {
 //      font16[0] = new BitmapFont();
 //    });
@@ -153,9 +151,9 @@ public class Issue7508Test extends ApplicationAdapter {
 [MEMORY] Java heap:
 17163592, Native heap: 17163592
      */
-    memory = measure(() -> {
-      font16[0] = BitmapFontSupport.loadStructuredJson(Gdx.files.internal("Iosevka-Charon-standard.json.lzma"), "Iosevka-Charon-standard.png");
-    });
+//    memory = measure(() -> {
+//      font16[0] = BitmapFontSupport.loadStructuredJson(Gdx.files.internal("Iosevka-Charon-standard.json.lzma"), "Iosevka-Charon-standard.png");
+//    });
 
     Gdx.app.log("MEMORY", "ThreadMXBean reports font16 uses\n" + memory + " bytes.");
 

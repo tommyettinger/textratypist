@@ -22,6 +22,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
@@ -156,14 +158,22 @@ public class Issue7508TextraTest extends ApplicationAdapter {
 
     // Old uses 1615733248 for both Java and Native heap
     // New uses  266092552 for both Java and Native heap
-//    memory = measure(() -> {
-//      FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans-standard.ttf"));
-//      FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-//      parameter.size = 16;
-//      BitmapFont bmFont = generator.generateFont(parameter);
-//      generator.dispose();
-//      font16[0] = new Font(bmFont);
-//    });
+    // 2.6.1:
+    //[MEMORY] text size: 100000 bytes
+    //[MEMORY] ThreadMXBean reports font16 uses
+    //2041968 bytes.
+    //[MEMORY] ThreadMXBean reports label uses
+    //10064288 bytes.
+    //[MEMORY] Java heap:
+    //8542960, Native heap: 8542960
+    memory = measure(() -> {
+      FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans-standard.ttf"));
+      FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+      parameter.size = 16;
+      BitmapFont bmFont = generator.generateFont(parameter);
+      generator.dispose();
+      font16[0] = new Font(bmFont);
+    });
 
     // Old uses 1623910080 for both Java and Native heap
     // New uses  266370560 for both Java and Native heap
@@ -182,9 +192,9 @@ public class Issue7508TextraTest extends ApplicationAdapter {
 4150093784, Native heap: 4150093784
 
  */
-    memory = measure(() -> {
-      font16[0] = KnownFonts.getIosevkaCharon();
-    });
+//    memory = measure(() -> {
+//      font16[0] = KnownFonts.getIosevkaCharon();
+//    });
 
     Gdx.app.log("MEMORY", "ThreadMXBean reports font16 uses\n" + memory + " bytes.");
 
