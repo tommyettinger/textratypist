@@ -46,10 +46,7 @@ You probably want to get TextraTypist with Gradle! The dependency for a libGDX p
 implementation "com.github.tommyettinger:textratypist:2.6.1"
 ```
 
-This assumes you already depend on libGDX; TextraTypist depends on either version 1.13.1 or 1.14.0 (never 1.13.5),
-depending on whether you are using the 2.1.x release series (compatible with libGDX 1.13.1) or the 2.2.x release series
-(which uses libGDX 1.14.0). If you have to use libGDX 1.12.1, you can use TextraTypist 1.x releases, which aren't
-receiving updates anymore.
+This assumes you already depend on libGDX; TextraTypist depends on 1.14.2 in the latest releases.
 
 TextraTypist 2.4.1 and up uses JitPack to distribute releases instead of Maven Central. The group and artifact IDs are
 the same; the only change should be going from 2.4.0 (or older) to 2.6.1 in a typical project. If you didn't create your
@@ -126,12 +123,15 @@ between two colors, or go across a whole rainbow. Lots of options; lots of fun. 
 typing-label, but there have been some changes and many additions. You can check [the TextraTypist wiki](https://github.com/tommyettinger/textratypist/wiki/Examples)
 for more information.
 
-As of 0.10.0, there are many new effects. Jolt, Spiral, Spin, Crowd, Shrink, Emerge, Heartbeat, Carousel, Squash, Scale,
-Rotate, Attention, Highlight, Link, Trigger, Stylist, Cannon, Ocean, Sputter, Instant, Meet, Zipper, and Slam are all
-new to TextraTypist (not in typing-label). You can see usage instructions and sample GIFs at
-[the TextraTypist wiki's Tokens page](https://github.com/tommyettinger/textratypist/wiki/Tokens). Most of these effects
-make use of the smooth scaling and rotation options that effects can use starting in TextraTypist 0.5.1 . Some make use
-of mouse tracking, new in 0.7.0, such as how Link only responds to a click on a range of text.
+There are many new effects. Jolt, Spiral, Spin, Crowd, Shrink, Emerge, Heartbeat, Carousel, Squash, Scale, Rotate,
+Attention, Highlight, Link, Trigger, Stylist, Cannon, Ocean, Sputter, Instant, Meet, Zipper, Slam, Throb, Pinch, Slip,
+Shoot, Hide, Metronome, and Lockstep are all new to TextraTypist (not in typing-label). You can see usage instructions
+and sample GIFs at [the TextraTypist wiki's Tokens page](https://github.com/tommyettinger/textratypist/wiki/Tokens).
+There are also usage instructions and links to GIFs in
+[the effects package Javadocs](https://tommyettinger.github.io/textratypist/apidocs/com/github/tommyettinger/textra/effects/package-summary.html),
+which are the most up-to-date. Most of these effects make use of the smooth scaling and rotation options that effects
+can use starting in TextraTypist 0.5.1 . Some make use of mouse tracking, new in 0.7.0, such as how Link only responds
+to a click on a range of text.
 
 You may want to create `TypingLabel`s even where you don't need the typing effect, because `TextraLabel` doesn't handle
 any effects. You can call `skipToTheEnd()` on a TypingLabel or (in 0.7.0 and up) on some other classes to allow a
@@ -150,7 +150,7 @@ useful things:
 - `{NATURAL=f}` makes glyphs take randomly more or less time to type, but otherwise is the same as `{SPEED=f}`.
 - `{COLOR=s}` changes the color of text; this has lots of options, so you can have e.g. "dark grey pink".
 - `{STYLE=s}` changes the style of text (see below); this has a LOT of options.
-- `{SIZE=f}` changes the size of text (coarsely, in 25% increments); this takes f as a percentage from 0 to 375.
+- `{SIZE=f}` changes the size of text; f can be any float percentage zero or larger, like `{SIZE=123.4}`.
 - `{FONT=name}` changes the font, if there is a FontFamily available, by looking up `name`.
 - `{CLEARCOLOR}` sets the text color to the default color, which is usually white.
 - `{CLEARSIZE}` sets the size to 100%.
@@ -162,7 +162,7 @@ useful things:
   - If no choice is equivalent and there is an empty String for a choice, the value associated with the empty String is
     used as a `default` value.
 - `{EVENT=name}` triggers an event, sending `name` to the TypingListener, when the typing reaches this point.
-- `{RESET}` Sets all formatting and speed changes to their initial values.
+- `{RESET}` Sets all formatting and speed changes to their initial values, and ends all active effects.
   - `label.setDefaultToken()` can be used to change the initial values, so text defaults to some different settings. 
 - `{SKIP=n}` skips ahead in the typing effect, instantly displaying `n` characters.
 
@@ -407,7 +407,7 @@ from any `.json.lzma` file using a compatible tool such as [7-Zip](https://www.7
 here that can compress a file to a `.lzma` file, or decompress a `.json.lzma` file to a readable `.json` one.
 
 These .json.lzma fonts (and other compressed modes) can be used to load regular BitmapFont objects too, if you aren't
-using TextraTypist (such as for TextArea and TextField, which have proven quite challenging to get working...).
+using TextraTypist.
 [You can use BitmapFontBridge to load .json.lzma or other Structured JSON fonts in a non-TextraTypist project](https://github.com/tommyettinger/BitmapFontBridge);
 you could also just copy its four source files from their package into your own project.
 
@@ -443,7 +443,9 @@ contributors; see the end of this document for the list, which you can and shoul
 
 There are also line-art emoji from [OpenMoji](https://openmoji.org/), and full-color versions of the same emoji. These
 may be a better fit for certain projects' art styles. More recently, the detailed full-color
-[Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Color+Emoji) have been added, too.
+[Noto Emoji](https://fonts.google.com/noto/specimen/Noto+Color+Emoji) have been added, too. There's also the
+[Material Design](https://fonts.google.com/icons?icon.set=Material+Icons) icon set, which aren't emoji but are often
+relevant icons for applications.
 
 ## Act now and get these features, free of charge!
 
@@ -482,12 +484,14 @@ colors configured.
 
 Starting in the 0.4.0 release, there are various widgets that replace their
 scene2d.ui counterparts and swap out `Label` for `TextraLabel`, allowing you to use markup in them.
-The widgets are `ImageTextraButton`, `TextraButton`, `TextraCheckBox`, `TextraDialog`, `TextraLabel`,
-`TextraListBox`, `TextraTooltip`, and `TextraWindow`, plus alternate versions of each that use a `TypingLabel` instead
+The widgets are `ImageTextraButton`, `TextraButton`, `TextraCheckBox`, `TextraDialog`, `TextraLabel`, `TextraListBox`,
+`TextraSelectBox`, `TextraTooltip`, and `TextraWindow`, plus alternate versions of each that use a `TypingLabel` instead
 of a `TextraLabel` and have `Typing` in their names.
 
-While `TextArea` is not yet supported a counterpart to `TextArea` is planned, and just hasn't worked yet.
-`TextraLabel` defaults to supporting multiple lines, and may be able to stand-in for some usage.
+Since the 2.4.x releases, `TextraField` supports single-line editing, and `TextraArea` supports multi-line editing.
+These don't support markup inside text as it's being edited, but do allow emoji to be pasted in and copied out.
+`TextraArea` also always shows a scrollbar when there's a need to scroll to see everything, which scene2d.ui `TextArea`
+doesn't do. `TextraLabel` defaults to supporting multiple lines, and may be able to stand-in for simple usage.
 `TypingLabel` permits input tracking, too, so you can use it to make selectable regions of text -- read on!
 
 ## What about my input?
@@ -542,7 +546,7 @@ Stripe and use them with FreeTypist.
 You can get it via Gradle, but it's probably a better option to just copy in the two files from
 [this folder in freetypist](https://github.com/tommyettinger/freetypist/tree/main/src/main/java/com/github/tommyettinger/freetypist)
 into your own code. Regardless of how you depend on FreeTypist, it needs a dependency on FreeType (including appropriate
-"platform" dependencies) and on TextraTypist (currently 2.0.3). When features are added to FWSkin and TextraTypist in
+"platform" dependencies) and on TextraTypist (currently 2.6.1). When features are added to FWSkin and TextraTypist in
 general, FreeTypist should be updated also.
 
 ## Hey, a new major version!
@@ -611,9 +615,8 @@ does a better job at respecting a common baseline, rather than the baseline slid
 
 For the changelog from 2.1.0 onward, see [CHANGES](CHANGES).
 
-Because the 2.2.x line depends on libGDX 1.14.0, and not all libraries are compatible yet with this version (libKTX in
-particular), all changes in 2.2.9 have been backported to 2.1.11, which still only needs libGDX 1.13.1 . Changing the
-dependency from 2.2.9 to 2.1.11 is really all that needs to be done if you still need to use libGDX 1.13.1 . 
+The 2.2.x line has backports to 2.1.x, though with different version numbers. Use 2.1.x if you need to use libGDX
+1.13.1, or prefer the latest release of TextraTypist if you can use a newer libGDX.
 
 The 2.3.x line depends on libGDX 1.14.1, because that release broke a small but non-zero amount of TextraTypist code in
 projects that use libGDX 1.14.1 but depend on TextraTypist 2.2.x. The first release in this line, 2.3.0, is essentially
