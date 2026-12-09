@@ -799,23 +799,23 @@ Underline, strikethrough, and "fancy underlines" like error mode don't apply to 
 the same behavior that some apps that are also heavy emoji users, like Discord, use, and because inline images display
 with such different code, simply avoiding the tricky line-through code for them is by far the best solution.
 
-There's other issues with word wrap if you expect it to behave exactly like `Label` in libGDX. Here, we don't break
-words, even if a single word is longer than the width of a `TextraLabel` or `TypingLabel`. The reason for this is
-twofold: first, breaking words without proper hyphenation logic can change the meaning of those words, and second,
-fixing this could be a ton of work. I do intend to try to make this configurable and match `Label` by default in some
-near-future version. The word wrap behavior for multiple whitespace characters changed in version 0.10.0, and should be
-essentially correct now. Remember that word wrap only makes sense in the context of scene2d.ui for a widget (such as a
-TypingLabel or TextraLabel) if that widget has been sized by scene2d.ui, usually by being in a Table cell, or sometimes
-by being in a Container. You may need to add a label to a Table or Container, then set the width and/or height of that
-Cell or Container, to get wrap to act correctly.
+There's other issues with word wrap if you expect it to behave exactly like `Label` in libGDX. Generally, words will
+wrap at the same positions, but single-pixel differences in things like the right padding on some fonts can change how
+words wrap if they are exactly on the boundary. The word wrap behavior for multiple whitespace characters changed in
+version 0.10.0, and should be essentially correct now. The word wrap behavior for very long words (longer than a line
+can fit) changed in or around version 2.5.0; now very long words do wrap at the edge of the label's boundary. Remember
+that word wrap only makes sense in the context of scene2d.ui for a widget (such as a TypingLabel or TextraLabel) if that
+widget has been sized by scene2d.ui, usually by being in a Table cell, or sometimes by being in a Container. You may
+need to add a label to a Table or Container, then set the width and/or height of that Cell or Container, to get wrap to
+act correctly.
 
 A possibly-frequent issue (with an easy fix) that may start occurring with version 0.9.0 and later is that TextraTypist
 now requires Java 8 or higher. All modern desktop OSes support Java 8, and this has been true for about a decade.
 Android has supported Java 8 (language level, though only some APIs) for several years, and older versions can use
 "desugaring" to translate more-recent Java code to be compatible with (much) older Android versions. GWT has supported
 language level 8 for years, as well; 2.8.2, which older libGDX used, allows using Java 8 features, and 2.11.0, which
-the latest libGDX uses, allows using even more. RoboVM
-doesn't support any new APIs added in Java 8, but it has supported language level 8 from the start. TextraTypist doesn't
+the latest libGDX uses, allows using even more. RoboVM 2.x doesn't support any new APIs added in Java 8, but it has
+supported language level 8 from the start, and the current 3.x supports most of Java 8. TextraTypist doesn't
 use any APIs from Java 8, but does now use functional interfaces and method references. Having these features allows us
 to remove some nasty reflection-based code, and that in turn helps usage on platforms where reflection is limited, such
 as GWT and Graal Native Image. GWT was able to work before, but Graal Native Image would have needed a lot of
@@ -1039,7 +1039,8 @@ recently, in 0.8.3 ; this was rare, and only affected TypingLabel when some effe
 behave identically to BitmapFont when the metrics line up exactly, with some key exceptions in version 2.0.0: the chars
 `'.'` and `','` (at least those, and likely more) will sometimes wrap earlier with `Font` by about 1 pixel than with
 `BitmapFont`. This can affect when things wrap in practice, though not always, and it would add an extra line or a few
-when it does happen.
+when it does happen. This situation has gotten better in recent versions; 2.5.0 and newer should have much more-stable
+word wrap that acts more like BitmapFont does.
 
 ~~In version 0.7.4 and earlier, you would an earlier version of both dependencies (note, **this is an old version**):~~
 
