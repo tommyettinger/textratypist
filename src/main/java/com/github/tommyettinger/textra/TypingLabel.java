@@ -135,6 +135,16 @@ public class TypingLabel extends TextraLabel {
     private boolean ignoringEffects = false;
     private boolean onStage = false;
 
+    /**
+     * The first index, inclusive, to start rendering at using {@link #draw(Batch, float)}.
+     */
+    public int defaultStartIndex = 0;
+    /**
+     * The last index, exclusive, to start rendering at using {@link #draw(Batch, float)};
+     * if negative, the end isn't limited.
+     */
+    public int defaultEndIndex = -1;
+
     ////////////////////////////
     /// --- Constructors --- ///
     ////////////////////////////
@@ -1129,7 +1139,7 @@ public class TypingLabel extends TextraLabel {
      */
     @Override
     public void draw(Batch batch, float parentAlpha) {
-        drawSection(batch, parentAlpha, 0, -1);
+        drawSection(batch, parentAlpha, defaultStartIndex, defaultEndIndex);
     }
     /**
      * Renders a subsection of the glyphs in this label.
@@ -1224,6 +1234,8 @@ public class TypingLabel extends TextraLabel {
         }
 
         if (workingLayout.glyphs.isEmpty() || parentAlpha <= 0f) return;
+
+        startIndex = Math.max(Math.min(startIndex, workingLayout.glyphs.size - 1), 0);
 
         int o = 0, s = 0, r = 0, gi = 0;
         boolean resetShader = font.getDistanceField() != Font.DistanceFieldType.STANDARD && batch.getShader() != font.shader;

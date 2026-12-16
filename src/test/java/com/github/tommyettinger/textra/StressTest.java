@@ -71,7 +71,7 @@ public class StressTest extends ApplicationAdapter {
 
         Table labels = new Table();
         labels.defaults().pad(5);
-        for (int i = 0; i < 300; i++) {
+        for (int i = 0; i < 120; i++) {
             // intentionally doing the wrong thing!
 //            TextraLabel label = new TextraLabel("Lorem ipsum etc. " + i, new Styles.LabelStyle(skin.get(Label.LabelStyle.class)));
             // this would be better, but makes very little difference
@@ -108,6 +108,7 @@ public class StressTest extends ApplicationAdapter {
 
         stage.act();
         stage.draw();
+        Gdx.graphics.setTitle(Gdx.graphics.getFramesPerSecond() + " FPS");
     }
 
     @Override
@@ -134,8 +135,9 @@ public class StressTest extends ApplicationAdapter {
         config.setTitle("TextraLabel Stress test");
         config.setWindowedMode(1800, 900);
         config.disableAudio(true);
-        config.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate);
-        config.useVsync(true);
+//        config.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate);
+        config.setForegroundFPS(0);
+        config.useVsync(false);
         new Lwjgl3Application(new StressTest(), config);
     }
 }
