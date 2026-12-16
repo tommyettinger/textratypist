@@ -25,6 +25,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
@@ -100,6 +101,11 @@ public class TextraDialogTest extends ApplicationAdapter {
             @Override
             public void end() {
                 ok.setColor(Color.WHITE);
+                // convoluted, but this sets the window's background to blue.
+                // because style.background is a tinted Drawable, its type is always SpriteDrawable, even though tint()
+                // returns a plain Drawable.
+                // The ok button doesn't have a background (it is null).
+                ((SpriteDrawable)style.background).getSprite().setColor(Color.BLUE);
                 dialog.pack();
             }
         });

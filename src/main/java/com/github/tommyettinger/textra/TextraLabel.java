@@ -363,6 +363,9 @@ public class TextraLabel extends Widget {
         final int lines = layout.lines();
         float baseX = getX(), baseY = getY();
 
+        batch.getColor().set(getColor()).a *= parentAlpha;
+        batch.setColor(batch.getColor());
+
         // These two blocks use different height measurements, so center vertical is offset once by half the layout
         // height, and once by half the widget height.
         float layoutHeight = layout.getHeight() * getScaleY();
@@ -436,8 +439,6 @@ public class TextraLabel extends Widget {
         boolean resetShader = font.getDistanceField() != Font.DistanceFieldType.STANDARD && batch.getShader() != font.shader;
         if (resetShader)
             font.enableShader(batch);
-        batch.getColor().set(getColor()).a *= parentAlpha;
-        batch.setColor(batch.getColor());
 
         float single;
 

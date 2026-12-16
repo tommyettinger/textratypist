@@ -1166,6 +1166,9 @@ public class TypingLabel extends TextraLabel {
         final int lines = workingLayout.lines();
         float baseX = getX(), baseY = getY();
 
+        batch.getColor().set(getColor()).a *= parentAlpha;
+        batch.setColor(batch.getColor());
+
         // These two blocks use different height measurements, so center vertical is offset once by half the layout
         // height, and once by half the widget height.
         float layoutHeight = workingLayout.getHeight() * getScaleY();
@@ -1241,8 +1244,6 @@ public class TypingLabel extends TextraLabel {
         boolean resetShader = font.getDistanceField() != Font.DistanceFieldType.STANDARD && batch.getShader() != font.shader;
         if (resetShader)
             font.enableShader(batch);
-        batch.getColor().set(getColor()).a *= parentAlpha;
-        batch.setColor(batch.getColor());
 
         float inX = 0, inY = 0;
         if(trackingInput) {
