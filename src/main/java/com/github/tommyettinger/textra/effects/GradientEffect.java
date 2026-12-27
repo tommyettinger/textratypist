@@ -22,7 +22,7 @@ import com.github.tommyettinger.textra.TypingLabel;
 import com.github.tommyettinger.textra.utils.ColorUtils;
 
 /**
- * Tints the text in a gradient pattern; never ends.
+ * Tints the text in a moving gradient pattern; never ends.
  * <br>
  * Parameters: {@code color1;color2;distance;frequency}
  * <br>
