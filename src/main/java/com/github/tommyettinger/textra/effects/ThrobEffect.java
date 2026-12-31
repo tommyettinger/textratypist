@@ -25,7 +25,7 @@ import com.github.tommyettinger.textra.Effect;
 import com.github.tommyettinger.textra.TypingLabel;
 
 /**
- * Vibrates the text in a random pattern, with the effect strengthening and weakening at a regular interval.
+ * Vibrates the text in a pattern, with the effect strengthening and weakening at a regular interval.
  * <br>
  * This might be useful to indicate a ringing phone or a headache.
  * <br>
