@@ -17,7 +17,7 @@ If you'd rather watch a video than read this text,
 [Raymond "raeleus" Buckley made a video covering most of TextraTypist](https://www.youtube.com/watch?v=4rLoa_jycN8)!
 It covers some things this file doesn't, such as usage of Skin Composer, so it's a good watch regardless.
 
-There are [JavaDocs here](https://tommyettinger.github.io/textratypist/apidocs/) for TextraTypist's latest version.
+There are [Javadocs here](https://tommyettinger.github.io/textratypist/apidocs/) for TextraTypist's latest version.
 You can find docs for earlier versions on
 [javadoc.io](https://javadoc.io/doc/com.github.tommyettinger/textratypist/2.0.3/index.html) (the link is for the
 older version 2.0.3, for instance).
@@ -120,8 +120,10 @@ libGDX 1.13.1 and older, or [this fork](https://github.com/tommyettinger/gdx-fre
 Yes, it has more than the typewriter mode! Text can hang above and then drop into place. It can jump up and down in a
 long wave. It can waver and shudder, as if it is sick. It can blink in different colors, move in a gradient smoothly
 between two colors, or go across a whole rainbow. Lots of options; lots of fun. Effects are almost the same as in
-typing-label, but there have been some changes and many additions. You can check [the TextraTypist wiki](https://github.com/tommyettinger/textratypist/wiki/Examples)
-for more information.
+typing-label, but there have been some changes and many additions. There's
+[a large page of docs for every effect here](https://github.com/tommyettinger/textratypist/blob/main/docs/effects.md).
+You can also check [the TextraTypist wiki](https://github.com/tommyettinger/textratypist/wiki/Examples) for more
+information, though it may be out of date.
 
 There are many new effects. Jolt, Spiral, Spin, Crowd, Shrink, Emerge, Heartbeat, Carousel, Squash, Scale, Rotate,
 Attention, Highlight, Link, Trigger, Stylist, Cannon, Ocean, Sputter, Instant, Meet, Zipper, Slam, Throb, Pinch, Slip,
@@ -786,7 +788,7 @@ an extension point to allow subclasses to function with whatever attributes the 
 `Font.drawVertices()` allows quite a lot of flexibility to handle unusual batches, and you can generally leave the
 custom Font unchanged other than the `drawVertices()` override. If you implement `Font`'s copy constructor just by
 calling `super(font);`, and still allow it to take a Font argument, then you can quickly take Fonts from KnownFonts and
-make copies using your subclass. The JavaDocs for `Font.drawVertices()` detail what each of the 20 floats passed in via
+make copies using your subclass. The Javadocs for `Font.drawVertices()` detail what each of the 20 floats passed in via
 an array to drawVertices are expected to do; custom Batches could have 24 or more floats and so would need to put the 20
 existing floats in the positions their Batch expects.
 
