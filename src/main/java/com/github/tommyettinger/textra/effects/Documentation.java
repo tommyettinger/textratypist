@@ -349,6 +349,270 @@ package com.github.tommyettinger.textra.effects;
  * </code>
  * <br>
  * <a href="https://tommyettinger.github.io/textratypist/effects/jump.gif">Animated preview here.</a>
-*/
+ * <br>
+ * <h2>LINK</h2>
+ * <br>
+ * Allows clicking the affected text to open a URL in the browser. You may want to use other markup with this, such as
+ * underlining or especially a color change; using {@link StylistEffect} may be useful to indicate that the user is
+ * currently hovering over a link. Doesn't change over time. This doesn't validate the URL or sanity-check it
+ * in any way, so try not to allow users to write arbitrary URLS and send them to other users.
+ * <br>
+ * Parameters: {@code url}
+ * <br>
+ * The {@code url} can be any URL text not containing curly braces or brackets, and can actually have semicolons in it
+ * and still be treated as one parameter. This URL is what clicking the affected text will try to open in a browser.
+ * Defaults to "https://libgdx.com".
+ * <br>
+ * Example usage:
+ * <code>
+ * {LINK=https://github.com/tommyettinger/textratypist}Text effects!{ENDLINK}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/link.gif">Animated preview here.</a>
+ * This doesn't look different from the normal typing effect because it needs mouse/touch interaction.
+ * <br>
+ * <h2>LOCKSTEP</h2>
+ * <br>
+ * Rotates each glyph sharply back and forth, with no smoothing, and all glyphs moving in the same way based on the
+ * current time.
+ * <br>
+ * Parameters: {@code rotationAmount;tilt;speed;duration}
+ * <br>
+ * The {@code rotationAmount} is how many degrees a glyph will rotate, going between clockwise, 0, counterclockwise, and
+ * 0; default to 15 degrees.
+ * The {@code tilt} is how many degrees counterclockwise to rotate the center of the back-and-forth turning; defaults
+ * to +0 degrees.
+ * The {@code speed} affects how fast the glyphs should rotate; defaults to 1.0 .
+ * The {@code duration} is how many seconds the effect should repeat, or {@code _} to repeat forever; defaults to
+ * positive infinity.
+ * <br>
+ * Example usage:
+ * <code>
+ * {LOCKSTEP=50;0;0.8;_}Each glyph here will rotate a lot, but slowly, and will do so forever.{ENDLOCKSTEP}
+ * {LOCKSTEP=10;20;4;5}Each glyph here will rotate a little, but quickly, for 5 seconds total, with a 20 degree tilt.{ENDLOCKSTEP}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/lockstep.gif">Animated preview here.</a>
+ * <br>
+ * <h2>MEET</h2>
+ * <br>
+ * Moves the text from random starting points, easing glyphs into their final positions. Doesn't repeat itself.
+ * This is similar to {@link SlideEffect} and {@link EaseEffect}, except this uses random starting points.
+ * <br>
+ * Parameters: {@code distance;extent;elastic;inside}
+ * <br>
+ * The {@code distance} is how many line-heights each glyph should start away from its destination; defaults to 2 .
+ * The {@code extent} affects how long the animation should be extended by (not in any unit); defaults to 1.0 .
+ * If {@code elastic} is true, the glyphs will wiggle into position; defaults to false, which uses linear movement.
+ * If {@code inside} is true, glyphs will start a random amount less than {@code distance} to their destination; defaults to false.
+ * <br>
+ * Example usage:
+ * <code>
+ * {MEET=5;2.8;y;y}Each glyph here will wiggle into position from very randomly-scattered points, doing so quickly.{ENDMEET}
+ * {MEET=-3;0.3}Each glyph here will slide from an equal distance and random angle, going into place very slowly.{ENDMEET}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/meet.gif">Animated preview here.</a>
+ * <br>
+ * <h2>METRONOME</h2>
+ * <br>
+ * Rotates each glyph slightly back and forth, all glyphs moving in the same way based on the current time.
+ * <br>
+ * Parameters: {@code rotationAmount;tilt;speed;duration}
+ * <br>
+ * The {@code rotationAmount} is how many degrees a glyph is allowed to rotate clockwise or counterclockwise; defaults
+ * to 15 degrees.
+ * The {@code tilt} is how many degrees counterclockwise to rotate the center of the back-and-forth turning; defaults
+ * to +0 degrees.
+ * The {@code speed} affects how fast the glyphs should rotate; defaults to 1.0 .
+ * The {@code duration} is how many seconds the effect should repeat, or {@code _} to repeat forever; defaults to
+ * positive infinity.
+ * <br>
+ * Example usage:
+ * <code>
+ * {METRONOME=50;0;0.8;_}Each glyph here will rotate a lot, but slowly, and will do so forever.{ENDMETRONOME}
+ * {METRONOME=10;20;4;5}Each glyph here will rotate a little, but quickly, for 5 seconds total, with a 20 degree tilt.{ENDMETRONOME}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/metronome.gif">Animated preview here.</a>
+ * <br>
+ * <h2>OCEAN</h2>
+ * <br>
+ * Tints the text in an irregular, flowing color pattern that defaults to using sea green through deep blue, but can be
+ * changed to other colors. This can also make a decent fire effect, or various other natural swirling effects.
+ * <br>
+ * Parameters: {@code distance;frequency;hue;saturation;brightness}
+ * <br>
+ * The {@code distance} rarely needs to be changed from 1, but it affects how much the position of the glyph in the
+ * affected text changes the effect.
+ * The {@code frequency} affects how fast the effect should change; defaults to 0.25 .
+ * The {@code hue} is the middle hue of the colors this uses; it can go up or down by 0.15, wrapping around at 1.0 . Defaults to 0.5 .
+ * The {@code saturation} is the saturation of all colors this will use; doesn't vary. Defaults to 0.8 .
+ * The {@code lightness} is the middle lightness of the colors this uses; it can go up or down by 0.15, clamping at 0.0 and 1.0 . Defaults to 0.25 .
+ * <br>
+ * Example usage:
+ * <code>
+ * {OCEAN=1;0.25;0.5;0.8;0.25}This text will slowly shift between darker and lighter blue and blue-green.{ENDOCEAN}
+ * {OCEAN=0.7;1.25;0.11;1.0;0.65}This text will burn with the cleansing power of fire!{ENDOCEAN}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/ocean.gif">Animated preview here.</a>
+ * <br>
+ * <h2>PINCH</h2>
+ * <br>
+ * Randomly selects and squeezes individual characters in the text, reducing their width and increasing their height.
+ * <br>
+ * Parameters: {@code strength;duration;likelihood;elastic}
+ * <br>
+ * The {@code strength} affects how much a selected glyph should be scaled in and up, as a fraction between 0 and 1; defaults to 0.5 .
+ * The {@code duration} affects how long the effect will continue for, in seconds; defaults to positive infinity.
+ * The {@code likelihood} affects how often a glyph is selected to be squeezed; defaults to 0.1 .
+ * If {@code elastic} is true, the glyphs will wiggle to their squashed and then full size; defaults to false, which uses linear movement.
+ * <br>
+ * Example usage:
+ * <code>
+ * {PINCH=0.8;_;0.25;f}This text will select glyphs to squeeze much more frequently, and squeeze them more than usual;
+ * it won't be elastic. The effect won't ever end.{ENDPINCH}
+ * {PINCH=0.3;5;0.03;t}This text will select glyphs to squeeze infrequently, and squeeze less than usual; it will be
+ * elastic at the end of each pinch. The effect will end after 5 seconds.{ENDPINCH}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/pinch.gif">Animated preview here.</a>
+ * <br>
+ * <h2>RAINBOW</h2>
+ * <br>
+ * Tints the text in a rainbow pattern.
+ * <br>
+ * Parameters: {@code distance;frequency;saturation;lightness}
+ * <br>
+ * The {@code distance} rarely needs to be changed from 1, but it affects how much the position of the mouse in the
+ * affected text changes the effect.
+ * The {@code frequency} makes the effect faster when higher than 1, or slower when lower than 1; defaults to 1.0 .
+ * The {@code saturation} affects the rainbow's "colorful-ness", with 1 making it maximally colorful and 0 making it
+ * grayscale; defaults to 1.0 .
+ * The {@code lightness} affects how light the rainbow will be, with 0.5 the default, 1 being all white, and 0 being all
+ * black. Colors can appear the most saturated when lightness is 0.5.
+ * <br>
+ * Example usage:
+ * <code>
+ * {RAINBOW=1;1;1;0.5}This span of text will use a vividly-saturated rainbow.{ENDRAINBOW}
+ * {RAINBOW=1;0.4;0.6;0.7}This span of text will use a slower-changing pastel rainbow.{ENDRAINBOW}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/rainbow.gif">Animated preview here.</a>
+ * <br>
+ * <h2>ROTATE</h2>
+ * <br>
+ * Permanently rotates text in-place for each cell. Doesn't change over time.
+ * <br>
+ * Parameters: {@code rotation}
+ * <br>
+ * The {@code rotation} is measured in degrees counterclockwise, and defaults to 90 .
+ * <br>
+ * Example usage:
+ * <code>
+ * {ROTATE=30}Rotates characters 30 degrees counterclockwise, which would "undo" italic effects, mostly.{ENDROTATE}
+ * {ROTATE=180}Rotates characters 180 degrees counterclockwise, which flips them upside-down.{ENDROTATE}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/rotate.gif">Animated preview here.</a>
+ * <br>
+ * <h2>SCALE</h2>
+ * <br>
+ * Permanently sets the size of text. Doesn't change over time. Note, this does not affect line height,
+ * but does affect y-offset so it centers the scaling effect in the cell, and does affect x-advance by the same amount
+ * as x-scaling.
+ * <br>
+ * Parameters: {@code sizeX;sizeY}
+ * <br>
+ * The {@code sizeX} is multiplied with the width of a cell. If sizeY is not specified, this is multiplied with the
+ * height of a cell as well. Defaults to 0.75 .
+ * The {@code sizeY} is multiplied with the height of a cell. If sizeY is present, then sizeX only affects width.
+ * Defaults to 2.0 .
+ * <br>
+ * Example usage:
+ * <code>
+ * {SCALE=1.5}Makes glyphs 1.5x wider and 1.5x taller.{ENDSCALE}
+ * {SCALE=2;1}Makes glyphs 2x wider and their normal height.{ENDSCALE}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/scale.gif">Animated preview here.</a>
+ * <br>
+ * <h2>SHAKE</h2>
+ * <br>
+ * Shakes the text in a random pattern.
+ * <br>
+ * Parameters: {@code distance;speed;duration}
+ * <br>
+ * The {@code distance} is how many line-heights each glyph should move at most in any direction; defaults to 1.0 .
+ * The {@code speed} is how quickly each glyph should move; defaults to 1.0 .
+ * The {@code duration} is how many seconds the shaking should go on, or {@code _} to repeat forever; defaults to
+ * positive infinity.
+ * <br>
+ * Example usage:
+ * <code>
+ * {SHAKE=0.5;0.8;_}Each glyph here will shake a little and with slower movement; the shaking will go on forever.{ENDSHAKE}
+ * {SHAKE=2.5;1.0;5}Each glyph here will shake a lot, at normal speed, for 5 seconds total.{ENDSHAKE}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/shake.gif">Animated preview here.</a>
+ * <br>
+ * <h2>SHOOT</h2>
+ * <br>
+ * Moves an underline or strikethrough line through part of the affected text repeatedly.
+ * <br>
+ * Parameters: {@code underline;strikethrough;distance;frequency}
+ * <br>
+ * The {@code underline} should be true if an underline should be drawn; defaults to true.
+ * The {@code strikethrough} should be true if a strikethrough line should be drawn; defaults to false.
+ * The {@code distance} affects how long the line(s) should be; it should be between 0 and 1, and defaults to 0.3 .
+ * The {@code frequency} affects how fast the effect should move, and may be negative to reverse the direction; defaults to 1.0 .
+ * <br>
+ * Example usage:
+ * <code>
+ * {SHOOT=f;t;0.4;2}This text will draw a longer line than usual as strikethrough only, and will move more quickly.{ENDSHOOT}
+ * {SHOOT=t;f;0.1;0.5}This text will draw a shorter line as underline only, and will move more slowly.{ENDSHOOT}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/shoot.gif">Animated preview here.</a>
+ * <br>
+ * <h2>SHRINK</h2>
+ * <br>
+ * Starts the text large and shrinks into the final position/size. Doesn't repeat itself.
+ * <br>
+ * Parameters: {@code expansion;extent;elastic}
+ * <br>
+ * The {@code expansion} is how many line-heights each glyph should be stretched out by at the start; defaults to 1.0 .
+ * The {@code extent} affects how long the animation should be extended by (not in any unit); defaults to 1.0 .
+ * If {@code elastic} is true, the glyphs will wiggle into position; defaults to false, which uses linear movement.
+ * <br>
+ * Example usage:
+ * <code>
+ * {SHRINK=5;2.8;y}Each glyph here will shrink "bouncily" into position from a very large size, doing so quickly.{ENDSHRINK}
+ * {SHRINK=1.5;0.3}Each glyph here will shrink into position from a somewhat-large size, and very slowly.{ENDSHRINK}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/shrink.gif">Animated preview here.</a>
+ * <br>
+ * <h2>SICK</h2>
+ * <br>
+ * Drips the text down and back up from its normal position in a random pattern.
+ * This can work well with {@link CrowdEffect} to incorporate random rotation.
+ * <br>
+ * Parameters: {@code distance;speed;duration}
+ * <br>
+ * The {@code distance} is how many line-heights each glyph should move down, at most; defaults to 1.0 .
+ * The {@code speed} is how quickly each glyph should move; defaults to 1.0 .
+ * The {@code duration} is how many seconds the dripping should go on, or {@code _} to repeat forever; defaults to
+ * positive infinity.
+ * <br>
+ * Example usage:
+ * <code>
+ * {SICK=0.5;0.8;_}Each glyph here will shake a little and with slower movement; the shaking will go on forever.{ENDSICK}
+ * {SICK=2.5;1.0;5}Each glyph here will shake a lot, at normal speed, for 5 seconds total.{ENDSICK}
+ * </code>
+ * <br>
+ * <a href="https://tommyettinger.github.io/textratypist/effects/sick.gif">Animated preview here.</a>
+ */
 class Documentation {
 }
